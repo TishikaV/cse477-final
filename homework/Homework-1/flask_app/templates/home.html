@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home — HW1</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/header.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/footer.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/styles.css') }}">
+</head>
+<body>
+
+  <!-- Header / Banner -->
+  <header class="site-header" style="background-image: url('{{ url_for('static', filename='main/images/banner.jpg') }}');">
+    <nav class="site-nav">
+      <div class="site-title">HW1 — <strong>Tishika Vashisth</strong></div>
+
+      <!-- Mobile menu button -->
+      <button class="menu-button" aria-label="menu">
+        <img src="{{ url_for('static', filename='main/images/menu-bar.png') }}" alt="menu">
+      </button>
+
+      <!-- Nav links -->
+      <ul class="nav-links">
+        <li><a href="/home.html">Home</a></li>
+        <li><a href="/projects.html">Projects</a></li>
+        <li><a href="https://drive.google.com/file/d/1343FCl80Z6KgSNdKDPfwrQLpPCUXtxeh/view?usp=sharing" target="_blank">Resume</a></li>
+        <li>
+          <a class="linkedin" href="https://www.linkedin.com/in/tishika-vashisth/" target="_blank">
+            <img class="linkedin-img" src="{{ url_for('static', filename='main/images/social-linkedin.png') }}" alt="LinkedIn">
+            <span class="linkedin-text">LinkedIn</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Intro Section -->
+  <main class="content">
+    <section class="intro-section">
+      <h1>Tishika Vashisth</h1>
+      <p>I am a Computer Science student at MSU. I’m passionate about web development and AI, and I enjoy creating interactive projects.</p>
+      <p>Fun fact: I love playing piano 🎹</p>
+    </section>
+  </main>
+
+</body>
+</html>
+
