@@ -1,0 +1,10 @@
+/* Homework-1 custom styles */
+
+.intro-section {
+  background-color: rgba(0, 0, 0, 0.6); /* Dark overlay */
+  color: white; /* Make text stand out */
+  padding: 20px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
