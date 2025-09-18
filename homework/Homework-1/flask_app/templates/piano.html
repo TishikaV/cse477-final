@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Piano — HW1</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='piano/css/piano.css') }}">
+  <script src="{{ url_for('static', filename='piano/js/piano.js') }}" defer></script>
+</head>
+<body>
+
+  <header>
+    <h1>🎹 Virtual Piano</h1>
+    <nav>
+      <a href="/home.html">Home</a> |
+      <a href="/projects.html">Projects</a>
+    </nav>
+  </header>
+
+  <main>
+    <p>Click the keys or use your keyboard to play notes!</p>
+    <div class="piano">
+      <div class="key white" data-note="C"></div>
+      <div class="key black" data-note="C#"></div>
+      <div class="key white" data-note="D"></div>
+      <div class="key black" data-note="D#"></div>
+      <div class="key white" data-note="E"></div>
+      <div class="key white" data-note="F"></div>
+      <div class="key black" data-note="F#"></div>
+      <div class="key white" data-note="G"></div>
+      <div class="key black" data-note="G#"></div>
+      <div class="key white" data-note="A"></div>
+      <div class="key black" data-note="A#"></div>
+      <div class="key white" data-note="B"></div>
+    </div>
+  </main>
+
+</body>
+</html>
+
