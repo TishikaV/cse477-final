@@ -1,9 +1,9 @@
-// piano.js - local audio + image aware version
-// Plays local audio on key presses and uses local creepy mp3 for the secret.
+// piano.js - assignment-aware piano script
+// Handles keydown, pointer play, hover reveal, and secret "weseeyou" awakening.
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // sound mapping from assignment (keyCode -> .wav url). Keep these remote files as note samples.
+  // mapping from keyCode -> sample WAV (assignment-provided)
   const sound = {
     65: "http://carolinegabriel.com/demo/js-keyboard/sounds/040.wav",
     87: "http://carolinegabriel.com/demo/js-keyboard/sounds/041.wav",
@@ -21,16 +21,19 @@ document.addEventListener('DOMContentLoaded', () => {
     79: "http://carolinegabriel.com/demo/js-keyboard/sounds/053.wav",
     76: "http://carolinegabriel.com/demo/js-keyboard/sounds/054.wav",
     80: "http://carolinegabriel.com/demo/js-keyboard/sounds/055.wav",
-    186: "http://carolinegabriel.com/demo/js-keyboard/sounds/056.wav"
+    186:"http://carolinegabriel.com/demo/js-keyboard/sounds/056.wav"
   };
 
+  // local creepy mp3 path (we copied into static/main/audio)
   const creepyUrl = "/static/main/audio/Creepy-piano-sound-effect.mp3";
 
+  // mapping keyCode -> character for secret detection
   const keyCodeToChar = {
     65:'a', 87:'w', 83:'s', 69:'e', 68:'d', 70:'f', 84:'t', 71:'g',
     89:'y', 72:'h', 85:'u', 74:'j', 75:'k', 79:'o', 76:'l', 80:'p', 186:';'
   };
 
+  // fallback frequency for oscillator fallback
   const freqMap = {
     65:220, 87:233, 83:247, 69:262, 68:277, 70:294, 84:311, 71:330,
     89:349, 72:370, 85:392, 74:415, 75:440, 79:466, 76:494, 80:523, 186:587
@@ -39,10 +42,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const piano = document.getElementById('piano');
   const overlay = document.getElementById('overlay');
   const overlayImg = document.getElementById('great-old');
+  const keyboardOverlayImg = document.getElementById('keyboard-overlay');
 
   if (!piano) return;
 
-  // WebAudio context (used for fallback oscillator)
+  // WebAudio context for oscillator fallback
   const AudioContext = window.AudioContext || window.webkitAudioContext;
   let audioCtx = null;
   function ensureAudioCtx() {
@@ -50,13 +54,11 @@ document.addEventListener('DOMContentLoaded', () => {
       try { audioCtx = new AudioContext(); }
       catch(e) { audioCtx = null; }
     }
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(()=>{});
-    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
   }
 
-  // Resume on first gesture
-  const resumeOnce = () => { ensureAudioCtx(); document.removeEventListener('pointerdown', resumeOnce); document.removeEventListener('keydown', resumeOnce); };
+  // resume audio on first user gesture
+  function resumeOnce() { ensureAudioCtx(); document.removeEventListener('pointerdown', resumeOnce); document.removeEventListener('keydown', resumeOnce); }
   document.addEventListener('pointerdown', resumeOnce, { once:true });
   document.addEventListener('keydown', resumeOnce, { once:true });
 
@@ -69,8 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
       o.type = 'sine';
       o.frequency.value = freqMap[keyCode] || 220;
       g.gain.value = 0.18;
-      o.connect(g);
-      g.connect(audioCtx.destination);
+      o.connect(g); g.connect(audioCtx.destination);
       o.start();
       setTimeout(() => { try{ o.stop(); } catch(e){} }, duration * 1000);
     } catch(e){}
@@ -100,6 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
     highlightKey(el);
   }
 
+  // secret detection
   let typed = '';
   let awakened = false;
   function handleSecretFromChar(ch) {
@@ -110,6 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typed.endsWith('weseeyou')) awakenTheGreatOldOne();
   }
 
+  // keydown handler
   document.addEventListener('keydown', (ev) => {
     if (awakened) return;
     const code = ev.keyCode || ev.which;
@@ -123,6 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
     handleSecretFromChar(ch);
   });
 
+  // pointer (mouse/touch) play
   piano.addEventListener('pointerdown', (ev) => {
     if (awakened) return;
     const keyEl = ev.target.closest('[data-key]');
@@ -135,15 +139,36 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ch) handleSecretFromChar(ch);
   });
 
+  // show labels / overlay when pointer enters any key, hide on leave
+  const allKeys = Array.from(piano.querySelectorAll('[data-key]'));
+  allKeys.forEach(k => {
+    k.addEventListener('pointerenter', () => {
+      piano.classList.add('show-labels');
+      piano.classList.add('show-overlay');
+    });
+    k.addEventListener('pointerleave', () => {
+      // small timeout in case pointer moves quickly between keys
+      setTimeout(() => {
+        // if no key is hovered now, remove label/overlay classes
+        if (!piano.querySelector(':hover')) {
+          piano.classList.remove('show-labels');
+          piano.classList.remove('show-overlay');
+        }
+      }, 40);
+    });
+  });
+
+  // Awakening: fade piano, show the great-old image, play creepy audio, and disable further input
   function awakenTheGreatOldOne() {
     if (awakened) return;
     awakened = true;
-
     piano.classList.add('awaken');
     if (overlay) overlay.classList.remove('hidden');
 
+    // try to play local creepy mp3
     const creep = new Audio(creepyUrl);
     creep.play().catch(() => {
+      // fallback: deep oscillator sequence
       try {
         ensureAudioCtx();
         if (!audioCtx) return;
@@ -152,8 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
         o.type = 'sine';
         o.frequency.value = 80;
         g.gain.value = 0.18;
-        o.connect(g);
-        g.connect(audioCtx.destination);
+        o.connect(g); g.connect(audioCtx.destination);
         o.start();
         setTimeout(() => { try { o.stop(); } catch(e){} }, 2200);
       } catch(e){}

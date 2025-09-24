@@ -33,7 +33,7 @@ window.gon={};
 window.snowplowOptions = {"namespace":"gl","hostname":"gitlab.msu.edu:443","postPath":"/-/collect_events","forceSecureTracker":true,"appId":"gitlab_sm"}
 
 gl = window.gl || {};
-gl.snowplowStandardContext = {"schema":"iglu:com.gitlab/gitlab_standard/jsonschema/1-1-6","data":{"environment":"self-managed","source":"gitlab-rails","correlation_id":"01K5WEVS5268BVCM1EC3RGWQQY","plan":null,"extra":{},"user_id":null,"global_user_id":null,"is_gitlab_team_member":null,"namespace_id":null,"ultimate_parent_namespace_id":null,"project_id":null,"feature_enabled_by_namespace_ids":null,"realm":"self-managed","instance_id":"f7863600-dcdc-4495-a386-908473c77256","unique_instance_id":"ab68cba4-1209-5f5d-9292-28083b4b1264","host_name":"gitlab.msu.edu","instance_version":"18.0.2","context_generated_at":"2025-09-23T19:34:40.593-04:00"}}
+gl.snowplowStandardContext = {"schema":"iglu:com.gitlab/gitlab_standard/jsonschema/1-1-6","data":{"environment":"self-managed","source":"gitlab-rails","correlation_id":"01K5YG0TP8AQERYJD02DCJVYPB","plan":null,"extra":{},"user_id":null,"global_user_id":null,"is_gitlab_team_member":null,"namespace_id":null,"ultimate_parent_namespace_id":null,"project_id":null,"feature_enabled_by_namespace_ids":null,"realm":"self-managed","instance_id":"f7863600-dcdc-4495-a386-908473c77256","unique_instance_id":"ab68cba4-1209-5f5d-9292-28083b4b1264","host_name":"gitlab.msu.edu","instance_version":"18.0.2","context_generated_at":"2025-09-24T14:33:23.454-04:00"}}
 gl.snowplowPseudonymizedPageUrl = "https://gitlab.msu.edu/users/sign_in";
 gl.maskedDefaultReferrerUrl = null;
 gl.ga4MeasurementId = 'G-ENFH3X7M5Y';
@@ -79,7 +79,7 @@ gl.onlySendDuoEvents = true;
 <meta content="https://gitlab.msu.edu/assets/twitter_card-570ddb06edf56a2312253c5872489847a0f385112ddbcd71ccfa1570febab5d2.jpg" property="twitter:image">
 
 <meta name="csrf-param" content="authenticity_token" />
-<meta name="csrf-token" content="F8qCzHUkWL8yWDHHRT1ihh_PBHJOKvB5_JE8Fg-PjS6_TH2kKTSnDnRmsyRiN62cbsUEeacbk4cZVw3mTgDy1A" />
+<meta name="csrf-token" content="mBETx3tYyuafQcTQ7eZXsCp07bgd1m-LXbIdaAdUV1i5_K4MffCYWWGU3crDo_G3_8iHGGJGyXwjUoS8AQMhMQ" />
 <meta name="csp-nonce" />
 <meta name="action-cable-url" content="/-/cable" />
 <link href="/-/manifest.json" rel="manifest">
@@ -140,7 +140,7 @@ Okta
 
 </span>
 
-</button><input type="hidden" name="authenticity_token" value="rD-RbcW2osy_HjFrf21Fz7bwsyHOWroFOCZ9gUURgq0EuW4FmaZdffkgs4hYZ4rVx_qzKidr2fvd4ExxBJ79Vw" autocomplete="off" /></form>
+</button><input type="hidden" name="authenticity_token" value="6t9GNCiAOdnRIAw7VezbPpXcPwg6Y3f9teXBJtsPqKXLMvv_LihrZi_1FSF7qX05QGBVqEXz0QrLBVjy3VjezA" autocomplete="off" /></form>
 <div class="gl-form-checkbox custom-control custom-checkbox">
 <input type="checkbox" name="js-remember-me-omniauth" id="js-remember-me-omniauth" class="custom-control-input" />
 <label class="custom-control-label" for="js-remember-me-omniauth"><span>Remember me
