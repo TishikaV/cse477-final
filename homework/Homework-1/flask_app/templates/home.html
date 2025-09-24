@@ -2,50 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Home — HW1</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/header.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/navbar.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/footer.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/main.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/styles.css') }}">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Home - Homework 1</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='main/js/main.js') }}"></script>
 </head>
 <body>
-
-  <!-- Header / Banner -->
-  <header class="site-header" style="background-image: url('{{ url_for('static', filename='main/images/banner.jpg') }}');">
-    <nav class="site-nav">
-      <div class="site-title">HW1 — <strong>Tishika Vashisth</strong></div>
-
-      <!-- Mobile menu button -->
-      <button class="menu-button" aria-label="menu">
-        <img src="{{ url_for('static', filename='main/images/menu-bar.png') }}" alt="menu">
-      </button>
-
-      <!-- Nav links -->
-      <ul class="nav-links">
-        <li><a href="/home.html">Home</a></li>
-        <li><a href="/projects.html">Projects</a></li>
-        <li><a href="https://drive.google.com/file/d/1343FCl80Z6KgSNdKDPfwrQLpPCUXtxeh/view?usp=sharing" target="_blank">Resume</a></li>
-        <li>
-          <a class="linkedin" href="https://www.linkedin.com/in/tishika-vashisth/" target="_blank">
-            <img class="linkedin-img" src="{{ url_for('static', filename='main/images/social-linkedin.png') }}" alt="LinkedIn">
-            <span class="linkedin-text">LinkedIn</span>
-          </a>
-        </li>
-      </ul>
+  <header>
+    <h1>Welcome to Tishika Vashisth’s Website</h1>
+    <nav>
+      <a href="/home.html">Home</a> |
+      <a href="/projects.html">Projects</a> |
+      <a href="/piano.html">Piano</a> |
+      <a href="{{ url_for('static', filename='main/doc/resume.pdf') }}" target="_blank">Resume</a> |
+      <a href="https://www.linkedin.com/in/tishika-vashisth/" target="_blank">LinkedIn</a>
     </nav>
   </header>
 
-  <!-- Intro Section -->
-  <main class="content">
-    <section class="intro-section">
-      <h1>Tishika Vashisth</h1>
-      <p>I am a Computer Science student at MSU. I’m passionate about web development and AI, and I enjoy creating interactive projects.</p>
-      <p>Fun fact: I love playing piano 🎹</p>
+  <main>
+    <section>
+      <img src="{{ url_for('static', filename='main/images/me.jpg') }}" alt="Tishika Vashisth" style="max-width:200px;border-radius:8px;" />
+      <p>Hello! I’m <strong>Tishika Vashisth</strong>, a junior at Michigan State University studying Computer Science.  
+      I’m passionate about technology, product management, and problem-solving. I’ve worked on academic and internship projects, and I’m excited to grow further as an engineer and product leader.</p>
     </section>
   </main>
-
 </body>
 </html>
 

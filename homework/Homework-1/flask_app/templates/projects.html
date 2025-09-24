@@ -2,52 +2,80 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Projects — HW1</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/header.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/navbar.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/footer.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/main.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/styles.css') }}">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Projects - Homework 1</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='main/js/main.js') }}"></script>
 </head>
 <body>
-
-  <!-- Header / Banner -->
-  <header class="site-header" style="background-image: url('{{ url_for('static', filename='main/images/banner.jpg') }}');">
+  <header>
+    <div class="banner"></div>
     <nav class="site-nav">
-      <div class="site-title">HW1 — <strong>Tishika Vashisth</strong></div>
-
-      <button class="menu-button" aria-label="menu">
-        <img src="{{ url_for('static', filename='main/images/menu-bar.png') }}" alt="menu">
-      </button>
-
-      <ul class="nav-links">
-        <li><a href="/home.html">Home</a></li>
-        <li><a href="/projects.html">Projects</a></li>
-        <li><a href="https://drive.google.com/file/d/1343FCl80Z6KgSNdKDPfwrQLpPCUXtxeh/view?usp=sharing" target="_blank">Resume</a></li>
-        <li>
-          <a class="linkedin" href="https://www.linkedin.com/in/tishika-vashisth/" target="_blank">
-            <img class="linkedin-img" src="{{ url_for('static', filename='main/images/social-linkedin.png') }}" alt="LinkedIn">
-            <span class="linkedin-text">LinkedIn</span>
-          </a>
-        </li>
-      </ul>
+      <div class="nav-left">Homework 1</div>
+      <div class="nav-right" id="nav-links">
+        <a href="/home.html">Home</a>
+        <a href="/projects.html" class="active">Projects</a>
+        <a href="/piano.html">Piano</a>
+        <a href="{{ url_for('static', filename='main/doc/resume.pdf') }}" target="_blank">Resume</a>
+        <a id="linkedin-link" href="https://www.linkedin.com/in/tishika-vashisth/" target="_blank">
+          <img src="{{ url_for('static', filename='main/images/social-linkedin.png') }}" alt="LinkedIn">
+        </a>
+      </div>
+      <img id="menu-toggle" src="{{ url_for('static', filename='main/images/menu-bar.png') }}" alt="menu" />
     </nav>
   </header>
 
-  <!-- Projects Section -->
-  <main class="content">
-    <section class="intro-section">
-      <h1>My Projects</h1>
-      <p>Here are some of the projects I’ve worked on as part of my coursework and personal learning:</p>
-      <ul>
-        <li>🎹 Interactive Piano (using JavaScript)</li>
-        <li>🌐 Personal Portfolio Website</li>
-        <li>🤖 AI Chatbot for FAQs</li>
-      </ul>
+  <main>
+    <section class="intro">
+      <h2>My Projects</h2>
+      <p>This page highlights some of the work I’ve completed, including my interactive piano project and other technical projects.</p>
+    </section>
+
+    <!-- Required two-column row for piano -->
+    <section class="piano-project" style="display:flex;flex-wrap:wrap;align-items:center;margin:2rem 0;">
+      <div class="left-col" style="flex:1;min-width:250px;text-align:center;">
+        <a href="/piano.html">
+          <img src="{{ url_for('static', filename='main/images/piano.jpeg') }}" alt="Piano Project" style="max-width:100%;border-radius:8px;"/>
+        </a>
+      </div>
+      <div class="right-col" style="flex:1;min-width:250px;padding:1rem;">
+        <h3><a href="/piano.html">Interactive Piano</a></h3>
+        <p>An HTML/CSS/JS piano that can be played with mouse clicks or keyboard keys. Keys highlight when pressed, play notes, and reveal labels on hover. Typing the hidden phrase <strong>weseeyou</strong> awakens the Great Old One with a creepy overlay and sound effect.</p>
+      </div>
+    </section>
+
+    <!-- Other projects -->
+    <section class="projects-list">
+      <article class="project">
+        <h3>Flask User Management System</h3>
+        <p>Built a secure Flask web app with login, registration, and user editing features backed by SQLite. Focused on authentication and backend development.</p>
+      </article>
+
+      <article class="project">
+        <h3>ARM Assembly Programming</h3>
+        <p>Implemented sorting, Armstrong numbers, GCD with Euclidean algorithm, and puzzle logic for Tic Tac Logic in AArch64 assembly language.</p>
+      </article>
+
+      <article class="project">
+        <h3>Unity Solar System Simulation</h3>
+        <p>Developed an educational Unity model where planets orbit and rotate realistically, combining physics and animation.</p>
+      </article>
+
+      <article class="project">
+        <h3>Video Proctoring Platform</h3>
+        <p>Designed and deployed a scalable online proctoring system, balancing reliability, security, and student usability.</p>
+      </article>
+
+      <article class="project">
+        <h3>VR Pilot Feasibility Study</h3>
+        <p>Conducted a pilot study analyzing VR adoption in education, collecting user behavior data to guide future investment.</p>
+      </article>
     </section>
   </main>
 
+  <footer>
+    <p style="text-align:center; padding:1rem 0;">© Tishika Vashisth</p>
+  </footer>
 </body>
 </html>
 

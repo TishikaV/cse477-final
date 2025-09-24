@@ -2,39 +2,91 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Piano — HW1</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='piano/css/piano.css') }}">
-  <script src="{{ url_for('static', filename='piano/js/piano.js') }}" defer></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Piano - Homework 1</title>
+
+  <!-- global site CSS (already present) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/style.css') }}">
+  <!-- piano-specific CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/piano.css') }}">
+
+  <!-- site-wide script -->
+  <script defer src="{{ url_for('static', filename='main/js/main.js') }}"></script>
+  <!-- piano logic -->
+  <script defer src="{{ url_for('static', filename='main/js/piano.js') }}"></script>
 </head>
 <body>
-
   <header>
-    <h1>🎹 Virtual Piano</h1>
-    <nav>
-      <a href="/home.html">Home</a> |
-      <a href="/projects.html">Projects</a>
+    <div class="banner"></div>
+    <nav class="site-nav">
+      <div class="nav-left">Homework 1</div>
+      <div class="nav-right" id="nav-links">
+        <a href="/home.html">Home</a>
+        <a href="/projects.html">Projects</a>
+        <a href="/piano.html">Piano</a>
+        <a href="{{ url_for('static', filename='main/doc/resume.pdf') }}" target="_blank">Resume</a>
+        <a id="linkedin-link" href="https://www.linkedin.com/in/tishika-vashisth/" target="_blank">
+          <img src="{{ url_for('static', filename='main/images/social-linkedin.png') }}" alt="LinkedIn">
+        </a>
+      </div>
+      <img id="menu-toggle" src="{{ url_for('static', filename='main/images/menu-bar.png') }}" alt="menu" />
     </nav>
   </header>
 
   <main>
-    <p>Click the keys or use your keyboard to play notes!</p>
-    <div class="piano">
-      <div class="key white" data-note="C"></div>
-      <div class="key black" data-note="C#"></div>
-      <div class="key white" data-note="D"></div>
-      <div class="key black" data-note="D#"></div>
-      <div class="key white" data-note="E"></div>
-      <div class="key white" data-note="F"></div>
-      <div class="key black" data-note="F#"></div>
-      <div class="key white" data-note="G"></div>
-      <div class="key black" data-note="G#"></div>
-      <div class="key white" data-note="A"></div>
-      <div class="key black" data-note="A#"></div>
-      <div class="key white" data-note="B"></div>
-    </div>
+    <!-- poem -->
+    <section class="poem" style="padding:1.2rem 2rem;">
+      <p>"Behold piano great and old, its master slumbers in far-off cold. If you wish to see anew, call out to him: <strong>weseeyou</strong>."</p>
+    </section>
+
+    <!-- title for the instrument -->
+    <section style="text-align:center; margin-bottom: .6rem;">
+      <h2 class="great-old-title">The Great Old One</h2>
+    </section>
+
+    <!-- piano container -->
+    <section id="piano-app" style="padding:1rem 2rem 4rem;">
+      <div id="piano" class="piano" role="application" aria-label="Interactive piano">
+        <!-- 10 white keys (data-key uses keyCode numbers per assignment) -->
+        <div class="white-key" data-key="65"><span class="label">A</span></div>
+        <div class="white-key" data-key="83"><span class="label">S</span></div>
+        <div class="white-key" data-key="68"><span class="label">D</span></div>
+        <div class="white-key" data-key="70"><span class="label">F</span></div>
+        <div class="white-key" data-key="71"><span class="label">G</span></div>
+        <div class="white-key" data-key="72"><span class="label">H</span></div>
+        <div class="white-key" data-key="74"><span class="label">J</span></div>
+        <div class="white-key" data-key="75"><span class="label">K</span></div>
+        <div class="white-key" data-key="76"><span class="label">L</span></div>
+        <div class="white-key" data-key="186"><span class="label">;</span></div>
+
+        <!-- 7 black keys -->
+        <div class="black-key" data-key="87" style="left:8%"><span class="label">W</span></div>
+        <div class="black-key" data-key="69" style="left:18%"><span class="label">E</span></div>
+        <div class="black-key" data-key="84" style="left:38%"><span class="label">T</span></div>
+        <div class="black-key" data-key="89" style="left:48%"><span class="label">Y</span></div>
+        <div class="black-key" data-key="85" style="left:58%"><span class="label">U</span></div>
+        <div class="black-key" data-key="79" style="left:78%"><span class="label">O</span></div>
+        <div class="black-key" data-key="80" style="left:88%"><span class="label">P</span></div>
+      </div>
+
+      <!-- piano stand (HTML structure, styled via piano.css) -->
+      <div class="stand" aria-hidden="true">
+        <div class="stand-support"></div>
+        <div class="stand-leg left"></div>
+        <div class="stand-leg right"></div>
+      </div>
+
+      <!-- overlay that appears after typing "weseeyou" -->
+      <div id="overlay" class="overlay hidden" aria-hidden="true">
+        <!-- element for the awakened image; JS attempts to load great_old_one.jpg, falls back to me.jpg -->
+        <img id="great-old" src="{{ url_for('static', filename='main/images/great_old_one.png') }}" alt="The Great Old One">
+      </div>
+    </section>
   </main>
 
+  <footer>
+    <p style="text-align:center; padding:1rem 0;">© Tishika Vashisth</p>
+  </footer>
 </body>
 </html>
 

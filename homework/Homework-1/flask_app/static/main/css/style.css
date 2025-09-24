@@ -1,0 +1,54 @@
+/* style.css - basic site-wide styling */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  background: #fafafa;
+}
+
+header {
+  background: #333;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 0.5rem;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  padding: 2rem;
+}
+/* --- Navigation icon fixes --- */
+.site-nav img {
+  height: 22px;        /* makes LinkedIn and menu bar smaller */
+  width: auto;         /* keep aspect ratio */
+  vertical-align: middle;
+}
+
+#linkedin-link img {
+  margin-left: 6px;    /* little spacing from text links */
+}
+
+#menu-toggle {
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+
+/* assignment banner image (from course materials) */
+.banner {
+  background-image: url('/static/main/images/banner.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  height: 24vh; /* keeps header ~25% of viewport */
+}
