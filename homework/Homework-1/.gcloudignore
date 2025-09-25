@@ -1,0 +1,16 @@
+# ignore common local files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.log
+*.sqlite3
+.git
+.gitignore
+.env
+venv/
+node_modules/
+.DS_Store
+Homework-1.BACKUP.*/
+
