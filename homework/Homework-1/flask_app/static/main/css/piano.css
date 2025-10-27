@@ -1,0 +1,88 @@
+kk/* piano.css - piano-specific styling */
+
+#piano-app { padding: 2rem; display:flex; justify-content:center; position:relative; }
+.piano { width:90%; max-width:900px; height:220px; position:relative; margin: 0 auto; background:#ddd; border-radius:6px; overflow:visible; }
+
+/* overlay for keyboard image that shows key labels (documentation image) */
+.keyboard-overlay {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition: opacity .18s ease;
+  z-index:4;
+  pointer-events:none;
+}
+.keyboard-overlay.hidden { opacity:0; }
+.piano.show-overlay .keyboard-overlay { opacity:1; }
+
+/* white keys */
+.white-key {
+  width:10%;
+  height:100%;
+  float:left;
+  border:1px solid #111;
+  background: linear-gradient(#fff,#eee);
+  position: relative;
+  z-index:1;
+  box-sizing: border-box;
+}
+.white-key .label {
+  position:absolute; bottom:6px; left:50%; transform:translateX(-50%); font-weight:700; opacity:0; transition:opacity .12s;
+  background: rgba(255,255,255,0.0); padding: 2px 4px; border-radius:4px;
+}
+
+/* black keys */
+.black-key {
+  position:absolute;
+  width:6%;
+  height:62%;
+  background: linear-gradient(#111,#000);
+  top:0;
+  z-index:2;
+  border-radius:4px;
+  transform-origin: bottom center;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+.black-key .label {
+  position:absolute; bottom:4px; left:50%; transform:translateX(-50%); color:#fff; font-weight:700; opacity:0; transition:opacity .12s;
+}
+
+/* pressed effect */
+.key-pressed, .white-key.active, .black-key.active {
+  transform: translateY(6px);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* reveal labels when hovered */
+.piano.show-labels .label { opacity:1; }
+
+/* overlay for awakening */
+.overlay {
+  position:absolute; inset:0; display:flex; justify-content:center; align-items:center;
+  background: rgba(0,0,0,0.6); z-index:5; transition: opacity .7s;
+}
+.overlay.hidden { display:none; opacity:0; }
+.overlay img { max-width:70%; max-height:70%; border-radius:8px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+
+/* when awakened hide piano visually */
+.piano.awaken { opacity:0; pointer-events:none; transition: opacity .9s ease; }
+
+/* piano stand */
+.stand { width:90%; max-width:900px; margin: 0 auto; position: relative; height:40px; }
+.stand-support { height:8px; background:#333; width:100%; border-radius:4px; margin-top:-8px; }
+.stand-leg { position:absolute; bottom:0; width:10px; height:40px; background:#222; border-radius:4px; }
+.stand-leg.left { left:12%; transform: rotate(-6deg); }
+.stand-leg.right { right:12%; transform: rotate(6deg); }
+
+/* accessibility focus */
+.white-key:focus, .black-key:focus { outline: 3px solid rgba(0,120,255,0.28); }
+
+/* smaller screens: scale down */
+@media (max-width: 700px) {
+  .piano { height:160px; }
+  .keyboard-overlay { object-position: center; }
+}
+

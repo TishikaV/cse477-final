@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Home - Homework 1</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='main/js/main.js') }}"></script>
+</head>
+<body>
+  <header>
+    <div class="banner">
+      <img src="{{ url_for('static', filename='main/images/banner.jpg') }}" alt="Banner" class="banner-img">
+    </div>
+
+    <nav class="site-nav">
+      <div class="nav-left">Homework 1</div>
+      <div class="nav-right" id="nav-links">
+        <a href="/home.html" class="active">Home</a>
+        <a href="/projects.html">Projects</a>
+        <a href="/piano.html">Piano</a>
+        <a href="{{ url_for('static', filename='main/doc/resume.pdf') }}" target="_blank">Resume</a>
+        <a id="linkedin-link" href="https://www.linkedin.com/in/tishika-vashisth/" target="_blank">
+          <img src="{{ url_for('static', filename='main/images/social-linkedin.png') }}" alt="LinkedIn">
+          <span class="linkedin-text">LinkedIn</span>
+        </a>
+      </div>
+      <img id="menu-toggle" src="{{ url_for('static', filename='main/images/menu-bar.png') }}" alt="menu" />
+    </nav>
+  </header>
+
+  <main>
+    <!-- two-column intro: left = photo, right = name + description + fun-fact -->
+    <section class="intro two-column-intro">
+      <div class="intro-left">
+        <img src="{{ url_for('static', filename='main/images/me.jpg') }}" alt="Tishika Vashisth" class="profile-img">
+      </div>
+      <div class="intro-right">
+        <h1>Tishika Vashisth</h1>
+        <p class="brief">
+          I am a Computer Science junior at Michigan State University studying software engineering and interested in product/technical program management. I enjoy soccer and recently started learning taekwondo.
+        </p>
+        <p class="fun-fact"><strong>Fun fact:</strong> I love building small web projects while listening to lo-fi beats.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p style="text-align:center; padding:1rem 0;">© Tishika Vashisth</p>
+  </footer>
+</body>
+</html>
+

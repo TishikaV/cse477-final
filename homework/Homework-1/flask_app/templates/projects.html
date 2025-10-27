@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Projects - Homework 1</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='main/css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='main/js/main.js') }}"></script>
+</head>
+<body>
+  <header>
+    <div class="banner">
+      <img src="{{ url_for('static', filename='main/images/banner.jpg') }}" alt="Banner" class="banner-img">
+    </div>
+
+    <nav class="site-nav">
+      <div class="nav-left">Homework 1</div>
+      <div class="nav-right" id="nav-links">
+        <a href="/home.html">Home</a>
+        <a href="/projects.html" class="active">Projects</a>
+        <a href="/piano.html">Piano</a>
+        <a href="{{ url_for('static', filename='main/doc/resume.pdf') }}" target="_blank">Resume</a>
+        <a id="linkedin-link" href="https://www.linkedin.com/in/tishika-vashisth/" target="_blank">
+          <img src="{{ url_for('static', filename='main/images/social-linkedin.png') }}" alt="LinkedIn">
+          <span class="linkedin-text">LinkedIn</span>
+        </a>
+      </div>
+      <img id="menu-toggle" src="{{ url_for('static', filename='main/images/menu-bar.png') }}" alt="menu" />
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>My Projects</h1>
+      <p>This page highlights some of the work I’ve completed, including my interactive piano project and other technical projects.</p>
+    </section>
+
+    <section class="project-row" role="region" aria-label="Piano project">
+      <div class="project-image">
+        <a href="/piano.html" aria-label="Open Interactive Piano">
+          <img src="{{ url_for('static', filename='main/images/piano.jpeg') }}" alt="Piano project image">
+        </a>
+      </div>
+      <div class="project-description">
+        <h2><a href="/piano.html">Interactive Piano</a></h2>
+        <p>
+          This is an interactive piano built with <strong>HTML, CSS, and JavaScript</strong>. You can play notes using your keyboard or mouse, and discover hidden secrets like the <strong>weseeyou</strong> sequence. <a href="/piano.html">Try it here.</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="other-projects">
+      <h2>Other Technical Projects</h2>
+      <!-- ... your other project items ... -->
+    </section>
+  </main>
+
+  <footer>
+    <p style="text-align:center; padding:1rem 0;">© Tishika Vashisth</p>
+  </footer>
+</body>
+</html>
+

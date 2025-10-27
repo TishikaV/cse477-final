@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html class="html-devise-layout gl-light" lang="en">
+<head prefix="og: http://ogp.me/ns#">
+<meta charset="utf-8">
+<meta content="IE=edge" http-equiv="X-UA-Compatible">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Sign in · GitLab</title>
+<script>
+//<![CDATA[
+window.gon={};
+//]]>
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/assets/application-1d2ba133181f57a664fe0c0762084fc27b4950850ddbf3ba71fb06cd79e85e5b.css" />
+<link rel="stylesheet" href="/assets/page_bundles/login-cdff322176437bad56e74c858a2193b7db15ee89c503b1407ae6d3407af54c15.css" /><link rel="stylesheet" href="/assets/page_bundles/commit_description-1e2cba4dda3c7b30dd84924809020c569f1308dea51520fe1dd5d4ce31403195.css" /><link rel="stylesheet" href="/assets/page_bundles/work_items-719106b9e2288f0ecc75a8684a0312e38134efe78ac4cc5a9e7e37e93741fb3e.css" /><link rel="stylesheet" href="/assets/page_bundles/notes_shared-dcc7282569d2548ab3f480f68ca656dfaffd9d58ccaf6c8aac8a297bd5249d1f.css" />
+<link rel="stylesheet" href="/assets/application_utilities-f77f86f78d4146d4c2c821bc481cee77b897df284886ad189d8dcb1234cb9651.css" />
+<link rel="stylesheet" href="/assets/tailwind-f85e052feae46b1d4b4196455d36a6a39034406d76c825749deca6f2fbfb3656.css" />
+
+
+<link rel="stylesheet" href="/assets/fonts-fae5d3f79948bd85f18b6513a025f863b19636e85b09a1492907eb4b1bb0557b.css" />
+<link rel="stylesheet" href="/assets/highlight/themes/white-e4167b85702e96dd41cb029f9684388ac04731836d742ce6e8b65e2f8c2c96fd.css" />
+
+<script src="/assets/webpack/runtime.7aa9fe41.bundle.js" defer="defer"></script>
+<script src="/assets/webpack/main.0b827bca.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/tracker.d3d69d80.chunk.js" defer="defer"></script>
+<script>
+//<![CDATA[
+window.snowplowOptions = {"namespace":"gl","hostname":"gitlab.msu.edu:443","postPath":"/-/collect_events","forceSecureTracker":true,"appId":"gitlab_sm"}
+
+gl = window.gl || {};
+gl.snowplowStandardContext = {"schema":"iglu:com.gitlab/gitlab_standard/jsonschema/1-1-6","data":{"environment":"self-managed","source":"gitlab-rails","correlation_id":"01K5WEVR1PPXK0DT5N7GK0QF42","plan":null,"extra":{},"user_id":null,"global_user_id":null,"is_gitlab_team_member":null,"namespace_id":null,"ultimate_parent_namespace_id":null,"project_id":null,"feature_enabled_by_namespace_ids":null,"realm":"self-managed","instance_id":"f7863600-dcdc-4495-a386-908473c77256","unique_instance_id":"ab68cba4-1209-5f5d-9292-28083b4b1264","host_name":"gitlab.msu.edu","instance_version":"18.0.2","context_generated_at":"2025-09-23T19:34:39.462-04:00"}}
+gl.snowplowPseudonymizedPageUrl = "https://gitlab.msu.edu/users/sign_in";
+gl.maskedDefaultReferrerUrl = null;
+gl.ga4MeasurementId = 'G-ENFH3X7M5Y';
+gl.duoEvents = ["ai_question_category","perform_completion_worker","process_gitlab_duo_question","ai_response_time","click_purchase_seats_button_group_duo_pro_home_page","default_answer","detected_high_comment_temperature","detected_repeated_high_comment_temperature","error_answer","execute_llm_method","finish_duo_workflow_execution","forced_high_temperature_commenting","i_quickactions_q","request_ask_help","request_duo_chat_response","requested_comment_temperature","retry_duo_workflow_execution","start_duo_workflow_execution","submit_gitlab_duo_question","tokens_per_embedding","tokens_per_user_request_prompt","tokens_per_user_request_response"];
+gl.onlySendDuoEvents = true;
+
+
+//]]>
+</script>
+<link rel="preload" href="/assets/application_utilities-f77f86f78d4146d4c2c821bc481cee77b897df284886ad189d8dcb1234cb9651.css" as="style" type="text/css">
+<link rel="preload" href="/assets/application-1d2ba133181f57a664fe0c0762084fc27b4950850ddbf3ba71fb06cd79e85e5b.css" as="style" type="text/css">
+<link rel="preload" href="/assets/highlight/themes/white-e4167b85702e96dd41cb029f9684388ac04731836d742ce6e8b65e2f8c2c96fd.css" as="style" type="text/css">
+<link crossorigin="" href="https://events.gitlab.net" rel="preconnect">
+<link as="font" crossorigin="" href="/assets/gitlab-sans/GitLabSans-1e0a5107ea3bbd4be93e8ad2c503467e43166cd37e4293570b490e0812ede98b.woff2" rel="preload">
+<link as="font" crossorigin="" href="/assets/gitlab-sans/GitLabSans-Italic-38eaf1a569a54ab28c58b92a4a8de3afb96b6ebc250cf372003a7b38151848cc.woff2" rel="preload">
+<link as="font" crossorigin="" href="/assets/gitlab-mono/GitLabMono-08d2c5e8ff8fd3d2d6ec55bc7713380f8981c35f9d2df14e12b835464d6e8f23.woff2" rel="preload">
+<link as="font" crossorigin="" href="/assets/gitlab-mono/GitLabMono-Italic-38e58d8df29485a20c550da1d0111e2c2169f6dcbcf894f2cd3afbdd97bcc588.woff2" rel="preload">
+<link rel="preload" href="/assets/fonts-fae5d3f79948bd85f18b6513a025f863b19636e85b09a1492907eb4b1bb0557b.css" as="style" type="text/css">
+
+
+
+
+<script src="/assets/webpack/commons-pages.admin.application_settings.service_accounts-pages.groups.analytics.dashboards-pages.gr-bf1d34a4.528ed55d.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/commons-pages.search.show-super_sidebar.e97fdcb6.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/super_sidebar.3557db2e.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/commons-pages.groups.sso-pages.registrations.new-pages.sessions.new-pages.trial_registrations.new.4ea06ce3.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/commons-pages.admin.sessions-pages.sessions-pages.sessions.new-pages.trial_registrations.new.178c62d3.chunk.js" defer="defer"></script>
+<script src="/assets/webpack/pages.sessions.new.17ee94ae.chunk.js" defer="defer"></script>
+
+
+
+<meta content="object" property="og:type">
+<meta content="GitLab" property="og:site_name">
+<meta content="Sign in · GitLab" property="og:title">
+<meta content="GitLab Enterprise Edition" property="og:description">
+<meta content="https://gitlab.msu.edu/assets/twitter_card-570ddb06edf56a2312253c5872489847a0f385112ddbcd71ccfa1570febab5d2.jpg" property="og:image">
+<meta content="64" property="og:image:width">
+<meta content="64" property="og:image:height">
+<meta content="https://gitlab.msu.edu/users/sign_in" property="og:url">
+<meta content="summary" property="twitter:card">
+<meta content="Sign in · GitLab" property="twitter:title">
+<meta content="GitLab Enterprise Edition" property="twitter:description">
+<meta content="https://gitlab.msu.edu/assets/twitter_card-570ddb06edf56a2312253c5872489847a0f385112ddbcd71ccfa1570febab5d2.jpg" property="twitter:image">
+
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="ry7ljUflqovTE9uiukz83kDx-DEE6AkuTw-WCjoNz_0MsAfCnqCSkhSutOeHop9JejRS_1mHqRwM9Mlhp2JycA" />
+<meta name="csp-nonce" />
+<meta name="action-cable-url" content="/-/cable" />
+<link href="/-/manifest.json" rel="manifest">
+<link rel="icon" type="image/png" href="/assets/favicon-72a2cad5025aa931d6ea56c3201d1f18e68a8cd39788c7c80d5b2b82aa5143ef.png" id="favicon" data-original-href="/assets/favicon-72a2cad5025aa931d6ea56c3201d1f18e68a8cd39788c7c80d5b2b82aa5143ef.png" />
+<link rel="apple-touch-icon" type="image/x-icon" href="/assets/apple-touch-icon-b049d4bc0dd9626f31db825d61880737befc7835982586d015bded10b4435460.png" />
+<link href="/search/opensearch.xml" rel="search" title="Search GitLab" type="application/opensearchdescription+xml">
+
+
+
+
+<meta content="GitLab Enterprise Edition" name="description">
+<meta content="#0e4328" name="theme-color">
+</head>
+
+<body class="gl-h-full login-page gl-browser-generic gl-platform-other" data-page="sessions:new" data-testid="login-page">
+
+<script>
+//<![CDATA[
+gl = window.gl || {};
+gl.client = {"isGeneric":true,"isOther":true};
+
+
+//]]>
+</script>
+
+
+
+
+<div class="gl-h-full gl-flex gl-flex-wrap">
+<div class="container gl-self-center">
+<div class="content">
+<div class="flash-container flash-container-page sticky" data-testid="flash-container">
+<div id="js-global-alerts"></div>
+</div>
+
+<div class="row gl-mt-5 gl-gap-y-5">
+<div class="col-md order-12">
+<div class="col-sm-12">
+<h1 class="gl-mb-5 gl-text-size-h2">
+GitLab Enterprise Edition
+</h1>
+<div id="js-custom-sign-in-description"><h3 data-sourcepos="1:1-1:30" dir="auto">&#x000A;<a href="#a-complete-devops-platform" aria-hidden="true" class="anchor" id="user-content-a-complete-devops-platform"></a>A complete DevOps platform</h3>&#x000A;<p data-sourcepos="3:1-3:162" dir="auto">GitLab is a single application for the entire software development lifecycle. From project planning and source code management to CI/CD, monitoring, and security.</p>&#x000A;<p data-sourcepos="5:1-5:42" dir="auto">This is a self-managed instance of GitLab.</p>&#x000A;<h3 data-sourcepos="7:1-7:20" dir="auto">&#x000A;<a href="#access-to-gitlab" aria-hidden="true" class="anchor" id="user-content-access-to-gitlab"></a>Access to GitLab</h3>&#x000A;<p data-sourcepos="9:1-9:92" dir="auto">All faculty, staff members, and current students are automatically granted access to GitLab.</p>&#x000A;<h3 data-sourcepos="11:1-11:26" dir="auto">&#x000A;<a href="#external-user-accounts" aria-hidden="true" class="anchor" id="user-content-external-user-accounts"></a>External User Accounts</h3>&#x000A;<p data-sourcepos="13:1-13:247" dir="auto">Contact the faculty or staff member who is sponsoring your account so they can request an external account for you by completing the <a data-sourcepos="13:134-13:246" href="https://uss.itservicedesk.msu.edu/web/frontoffice/browse-catalog?id=10283" rel="nofollow noreferrer noopener" target="_blank">GitLab External Account Request Form</a>.</p>&#x000A;<h3 data-sourcepos="15:1-15:22" dir="auto">&#x000A;<a href="#site-accessibility" aria-hidden="true" class="anchor" id="user-content-site-accessibility"></a>Site Accessibility</h3>&#x000A;<p data-sourcepos="17:1-17:121" dir="auto">Michigan State University is committed to providing accessible, usable, and aesthetically pleasing websites and services.</p>&#x000A;<p data-sourcepos="19:1-19:432" dir="auto">The <a data-sourcepos="19:5-19:113" href="https://webaccess.msu.edu/Policy_and_Guidelines/web-accessibility-policy.html" rel="nofollow noreferrer noopener" target="_blank">MSU Web Accessibility Policy</a> defines the accessibility requirements for university web pages and web content. The current <a data-sourcepos="19:208-19:304" href="https://webaccess.msu.edu/Policy_and_Guidelines/technical-guidelines.html" rel="nofollow noreferrer noopener" target="_blank">Technical Guidelines</a> require that pages meet <a data-sourcepos="19:330-19:403" href="https://www.w3.org/TR/WCAG/" rel="nofollow noreferrer noopener" target="_blank">Web Content Accessibility Guidelines (WCAG)</a> 2.0 at Conformance Level AA.</p>&#x000A;<h3 data-sourcepos="21:1-21:22" dir="auto">&#x000A;<a href="#gitlab-information" aria-hidden="true" class="anchor" id="user-content-gitlab-information"></a>GitLab Information</h3>&#x000A;<p data-sourcepos="23:1-23:481" dir="auto">Although the Git protocol is accessible depending on your local Git client, the GitLab web interface may not meet WCAG 2.0 standards.  GitLab's <a data-sourcepos="23:145-23:196" href="https://design.gitlab.com/accessibility/vpat" rel="nofollow noreferrer noopener" target="_blank">VPAT</a> is available and they maintain a list of <a data-sourcepos="23:239-23:340" href="https://gitlab.com/gitlab-org/gitlab/-/issues?label_name%5B%5D=accessibility" rel="nofollow noreferrer noopener" target="_blank">known accessibility bugs</a> that are available for review.  If you need assistance creating a project on GitLab, please contact the MSU IT Service Desk at 517-432-6200.</p>&#x000A;<h3 data-sourcepos="25:1-25:11" dir="auto">&#x000A;<a href="#support" aria-hidden="true" class="anchor" id="user-content-support"></a>Support</h3>&#x000A;<p data-sourcepos="27:1-27:29" dir="auto">Call (517) 432-6200 for help!</p></div>
+</div>
+</div>
+<div class="col-md order-md-12">
+<div class="col-sm-12 bar">
+<div class="gl-text-center gl-mb-5">
+<img alt="GitLab Enterprise Edition" class="gl-invisible gl-h-10 js-portrait-logo-detection lazy" data-src="/assets/logo-911de323fa0def29aaf817fca33916653fc92f3ff31647ac41d2c39bbe243edb.svg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+</div>
+
+<div class="js-non-oauth-login">
+</div>
+<div class="gl-mt-5 gl-text-center gl-flex gl-flex-col gl-gap-3 js-oauth-login">
+<form class="js-omniauth-form" method="post" action="/users/auth/saml"><button class="gl-button btn btn-block btn-md btn-default " data-testid="saml-login-button" type="submit"><span class="gl-button-text">
+<span class="gl-button-text">
+Okta
+</span>
+
+</span>
+
+</button><input type="hidden" name="authenticity_token" value="CuFzAC47z__183VxdmRIKPrRtGSE3F92wfWn8zyxKRupf5FP93735jJOGjRLiiu_wBQeqtmz_0SCDviYod6Ulg" autocomplete="off" /></form>
+<div class="gl-form-checkbox custom-control custom-checkbox">
+<input type="checkbox" name="js-remember-me-omniauth" id="js-remember-me-omniauth" class="custom-control-input" />
+<label class="custom-control-label" for="js-remember-me-omniauth"><span>Remember me
+</span></label>
+</div>
+</div>
+
+
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="footer-container gl-w-full gl-self-end">
+<hr class="gl-m-0">
+<div class="container gl-py-5 gl-flex gl-justify-between gl-items-start">
+<div class="gl-hidden md:gl-flex gl-gap-5 gl-flex-wrap">
+<a href="/explore">Explore</a>
+<a href="/help">Help</a>
+<a href="https://about.gitlab.com">About GitLab</a>
+<a target="_blank" class="text-nowrap" rel="noopener noreferrer" href="https://forum.gitlab.com">Community forum</a>
+</div>
+<div class="js-language-switcher" data-locales="[{&quot;value&quot;:&quot;en&quot;,&quot;percentage&quot;:100,&quot;text&quot;:&quot;English&quot;},{&quot;value&quot;:&quot;ko&quot;,&quot;percentage&quot;:99,&quot;text&quot;:&quot;한국어&quot;},{&quot;value&quot;:&quot;fr&quot;,&quot;percentage&quot;:97,&quot;text&quot;:&quot;français&quot;},{&quot;value&quot;:&quot;pt_BR&quot;,&quot;percentage&quot;:94,&quot;text&quot;:&quot;português (Brasil)&quot;},{&quot;value&quot;:&quot;ja&quot;,&quot;percentage&quot;:94,&quot;text&quot;:&quot;日本語&quot;},{&quot;value&quot;:&quot;de&quot;,&quot;percentage&quot;:92,&quot;text&quot;:&quot;Deutsch&quot;}]"></div>
+
+</div>
+</div>
+
+
+</div>
+</body>
+</html>
