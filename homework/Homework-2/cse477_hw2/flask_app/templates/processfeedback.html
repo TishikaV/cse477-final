@@ -1,9 +1,0 @@
-{% extends 'shared/layout.html' %}
-{% block maincontent %}
-<h2>All Feedback</h2>
-<ul>
-  {% for fb in feedback %}
-    <li><strong>{{ fb.name }}</strong> ({{ fb.email }}): {{ fb.comment }}</li>
-  {% endfor %}
-</ul>
-{% endblock %}
