@@ -1,0 +1,37 @@
+{% extends 'shared/layout.html' %}
+
+{% block maincontent %}
+<h1>Education</h1>
+{% for inst_id, inst in resume_data.items() %}
+  <section>
+    <h2>{{ inst['name'] }}</h2>
+    <p><strong>{{ inst['degree'] }}</strong><br>
+    {{ inst['location'] }} — {{ inst['graduation_date'] }}</p>
+
+    {% if inst['positions'] %}
+      <h3>Experience</h3>
+      {% for pos_id, pos in inst['positions'].items() %}
+        <article>
+          <h4>{{ pos['title'] }} | {{ pos['department'] }}</h4>
+          <p><em>{{ pos['start_date'] }} – {{ pos['end_date'] }}</em></p>
+
+          {% if pos['experiences'] %}
+            {% for exp_id, exp in pos['experiences'].items() %}
+              <p>{{ exp['description'] }}</p>
+
+              {% if exp['skills'] %}
+                <ul>
+                  {% for sk_id, sk in exp['skills'].items() %}
+                    <li>{{ sk['name'] }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </article>
+      {% endfor %}
+    {% endif %}
+  </section>
+  <hr>
+{% endfor %}
+{% endblock %}
