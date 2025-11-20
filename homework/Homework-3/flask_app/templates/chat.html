@@ -14,8 +14,14 @@
 
     <div class="chat-layout">
         <div class="card chat-card">
-            <div id="chat-messages" class="chat-messages"></div>
+            <!-- Messages area -->
+            <div
+                id="chat-messages"
+                class="chat-messages"
+                style="min-height: 160px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 8px;"
+            ></div>
 
+            <!-- Input row -->
             <form id="chat-form" class="chat-input-row" autocomplete="off">
                 <input
                     id="chat-input"
@@ -28,6 +34,9 @@
                 <button id="send-button" class="btn btn-primary" type="submit">
                     Send
                 </button>
+                <button id="leave-button" class="btn btn-secondary" type="button">
+                    Leave chat
+                </button>
             </form>
         </div>
     </div>
@@ -36,5 +45,94 @@
 
 {% block scripts %}
 <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
-<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+
+<script>
+console.log("INLINE chat script loaded");
+
+window.addEventListener("DOMContentLoaded", () => {
+    console.log("DOM fully loaded for chat page");
+
+    const currentUser = "{{ user }}";
+    const socket = io("/chat");
+
+    function pushMessage(kind, text) {
+        const box = document.getElementById("chat-messages");
+        if (!box) {
+            console.error("chat-messages element not found");
+            return;
+        }
+
+        const div = document.createElement("div");
+        div.classList.add("chat-message");
+
+        div.style.color = "#ffffff";
+        div.style.padding = "4px 8px";
+        div.style.marginBottom = "4px";
+        div.style.borderRadius = "6px";
+
+        if (kind === "status") {
+            div.style.opacity = "0.8";
+            div.style.fontStyle = "italic";
+            div.style.fontSize = "0.9rem";
+        } else {
+            div.style.backgroundColor = "rgba(96, 165, 250, 0.15)";
+        }
+
+        div.textContent = text;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+    }
+
+    socket.on("connect", () => {
+        console.log("Connected to /chat namespace");
+        socket.emit("joined", {});
+    });
+
+    socket.on("connect_error", (err) => {
+        console.error("Socket.IO connect_error:", err);
+    });
+
+    socket.on("status", (data) => {
+        console.log("status event:", data);
+        pushMessage("status", data.msg);
+    });
+
+    socket.on("message", (data) => {
+        console.log("message event:", data);
+        pushMessage("user", data.msg);
+    });
+
+    const form = document.getElementById("chat-form");
+    const input = document.getElementById("chat-input");
+    const leaveButton = document.getElementById("leave-button");
+
+    if (!form || !input) {
+        console.error("Form or input not found");
+        return;
+    }
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const text = input.value.trim();
+        if (!text) return;
+
+        console.log("sending text:", text);
+
+        socket.emit("text", { msg: text });
+        pushMessage("user", currentUser + ": " + text);
+
+        input.value = "";
+        input.focus();
+    });
+
+    if (leaveButton) {
+        leaveButton.addEventListener("click", () => {
+            console.log("leaving chat");
+            socket.emit("left", {});
+            window.location.href = "/home";
+        });
+    }
+});
+</script>
 {% endblock %}

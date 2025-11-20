@@ -1,4 +1,5 @@
 # Author: Prof. MM Ghassemi <ghassem3@msu.edu>
+
 from flask import current_app as app
 from flask import (
     render_template,
@@ -6,18 +7,13 @@ from flask import (
     request,
     session,
     url_for,
-    copy_current_request_context,
     send_from_directory,
-    jsonify,
 )
-from flask_socketio import SocketIO, emit, join_room, leave_room, close_room, rooms, disconnect
 from .utils.database.database import database
-from werkzeug.datastructures import ImmutableMultiDict
-from pprint import pprint
-import json
-import random
-import functools
 from . import socketio
+from flask_socketio import emit, join_room
+import functools
+import random
 
 db = database()
 
@@ -39,7 +35,8 @@ def getUser():
 
 @app.route("/login")
 def login():
-    return render_template("login.html")
+    error = request.args.get("error", "")
+    return render_template("login.html", error=error)
 
 
 @app.route("/logout")
@@ -50,17 +47,24 @@ def logout():
 
 @app.route("/processlogin", methods=["POST"])
 def processlogin():
-    form_fields = dict((key, request.form.getlist(key)[0]) for key in list(request.form.keys()))
-    email = form_fields.get("email", "")
-    password = form_fields.get("password", "")
+    # Read form fields directly
+    email = request.form.get("email", "").strip().lower()
+    password = request.form.get("password", "")
+    next_url = request.form.get("next", "")
 
     auth_result = db.authenticate(email=email, password=password)
 
     if auth_result.get("success") == 1:
+        # Successful login: set session and redirect
         session["email"] = auth_result["email"]
-        return json.dumps({"success": 1, "role": auth_result["role"]})
+        # If we came from a protected page, go back there; else go to /chat
+        if next_url:
+            return redirect(next_url)
+        else:
+            return redirect(url_for("chat"))
     else:
-        return json.dumps({"success": 0, "message": "Invalid email or password"})
+        # Failed login: redirect back to /login with an error message
+        return redirect(url_for("login", error="Invalid email or password"))
 
 
 #######################################################################################
@@ -74,16 +78,47 @@ def chat():
 
 @socketio.on("joined", namespace="/chat")
 def joined(message):
+    """
+    Called when a user enters the chat.
+    Puts them in the 'main' room and broadcasts a status message.
+    """
     join_room("main")
     emit(
         "status",
-        {
-            "msg": getUser() + " has entered the room.",
-            "style": "width: 100%;color:#60a5fa;text-align: right",
-        },
+        {"msg": f"{getUser()} has entered the room."},
         room="main",
     )
 
+
+@socketio.on("text", namespace="/chat")
+def text(message):
+    """
+    Called when a user sends a chat message.
+    Expects: { "msg": "some text" }
+    Broadcasts a 'message' event with the formatted text.
+    """
+    msg_text = message.get("msg", "").strip()
+    if not msg_text:
+        return
+
+    emit(
+        "message",
+        {"msg": f"{getUser()}: {msg_text}"},
+        room="main",
+    )
+
+
+@socketio.on("left", namespace="/chat")
+def left(message):
+    """
+    Called when a user leaves the chat.
+    Broadcasts a status message.
+    """
+    emit(
+        "status",
+        {"msg": f"{getUser()} has left the room."},
+        room="main",
+    )
 
 #######################################################################################
 # RESUME + FEEDBACK ROUTES
@@ -107,10 +142,9 @@ def feedback():
 
 @app.route("/processfeedback", methods=["POST"])
 def processfeedback():
-    form_fields = dict((key, request.form.getlist(key)[0]) for key in list(request.form.keys()))
-    name = form_fields.get("name", "").strip()
-    email = form_fields.get("email", "").strip()
-    comment = form_fields.get("comment", "").strip()
+    name = request.form.get("name", "").strip()
+    email = request.form.get("email", "").strip()
+    comment = request.form.get("comment", "").strip()
 
     if name and email and comment:
         db.insertRows(
@@ -134,9 +168,9 @@ def root():
 def home():
     x = random.choice(
         [
-            "I'm an International student!",
-            "I love painting.",
-            "I’m the middle child in a family of three sisters",
+            "I am an international student!",
+            "I enjoy painting.",
+            "I’m a middle child with two sisters.",
         ]
     )
     return render_template("home.html", user=getUser(), fun_fact=x)

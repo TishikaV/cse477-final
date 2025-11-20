@@ -15,7 +15,7 @@ class database:
         # DB CONFIG  (matches docker-compose: service name "mysql")
         # ------------------------------------------------------------------
         self.database = "db"
-        self.host = "127.0.0.1"          # <--- important for docker compose
+        self.host = "mysql"          # IMPORTANT: this is correct for docker-compose
         self.user = "master"
         self.port = 3306
         self.password = "master"
@@ -46,7 +46,7 @@ class database:
         }
 
     # ======================================================================
-    # GENERIC QUERY WITH RETRIES (fixes "Can't connect to MySQL" race)
+    # GENERIC QUERY WITH RETRIES (helps if DB is not ready yet)
     # ======================================================================
     def query(self, query="SELECT * FROM users", parameters=None):
         """
@@ -84,6 +84,7 @@ class database:
         rows = cur.fetchall()
         cnx.commit()
 
+        # Return last insert ID for INSERT statements
         if "INSERT" in query.upper():
             cur.execute("SELECT LAST_INSERT_ID()")
             rows = cur.fetchall()

@@ -30,5 +30,8 @@
     <main class="container">
         {% block content %}{% endblock %}
     </main>
+
+    {# this is where per-page JS (like chat) will be injected #}
+    {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -31,9 +31,7 @@ def create_app(debug=False):
         from .utils.database.database import database
 
         db = database()
-        # In local Docker, this will create all tables + seed data.
-        # In Cloud Run, if the DB is not reachable, this will raise
-        # and we catch it so that the app can still start.
+        # Create all tables + seed data
         db.createTables(purge=True)
 
         # Default users for HW3
