@@ -15,7 +15,7 @@ class database:
         # DB CONFIG  (matches docker-compose: service name "mysql")
         # ------------------------------------------------------------------
         self.database = "db"
-        self.host = "mysql"          # <--- important for docker compose
+        self.host = "127.0.0.1"          # <--- important for docker compose
         self.user = "master"
         self.port = 3306
         self.password = "master"

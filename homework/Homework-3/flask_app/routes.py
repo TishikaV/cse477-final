@@ -90,7 +90,13 @@ def joined(message):
 #######################################################################################
 @app.route("/resume")
 def resume():
-    resume_data = db.getResumeData()
+    try:
+        resume_data = db.getResumeData()
+    except Exception as e:
+        print("⚠️ ERROR loading resume data:", e)
+        # Fallback: empty data so the template still renders
+        resume_data = {"institutions": []}
+
     return render_template("resume.html", user=getUser(), data=resume_data)
 
 
@@ -128,9 +134,9 @@ def root():
 def home():
     x = random.choice(
         [
-            "I started university when I was a wee lass of 15 years.",
-            "I have a pet sparrow.",
-            "I write poetry.",
+            "I'm an International student!",
+            "I love painting.",
+            "I’m the middle child in a family of three sisters",
         ]
     )
     return render_template("home.html", user=getUser(), fun_fact=x)
