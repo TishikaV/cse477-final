@@ -1,0 +1,32 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+  <section class="resume-section">
+      <h2>Resume</h2>
+
+      {% for exp in resume_data %}
+        <article class="experience">
+            <h3>{{ exp.institution_name }}</h3>
+            <h4>{{ exp.position_title }}</h4>
+
+            {% if exp.description %}
+              <p>{{ exp.description }}</p>
+            {% endif %}
+
+            {% if exp.hyperlink %}
+              <p><a href="{{ exp.hyperlink }}" target="_blank">Learn more</a></p>
+            {% endif %}
+
+            {% if exp.skills %}
+              <ul>
+                  {% for s in exp.skills %}
+                    <li>{{ s }}</li>
+                  {% endfor %}
+              </ul>
+            {% endif %}
+        </article>
+
+        <hr>
+      {% endfor %}
+  </section>
+{% endblock %}

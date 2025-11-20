@@ -1,0 +1,146 @@
+{% extends "layout.html" %}
+
+{% block title %}Résumé – Tishika Vashisth{% endblock %}
+
+{% block content %}
+<section class="shell resume-shell">
+    <!-- HERO / HEADER -->
+    <div class="resume-hero card resume-card">
+        <div class="resume-header-main">
+            <h1 class="resume-name">Tishika Vashisth</h1>
+            <p class="resume-tagline">
+                COMPUTER SCIENCE · DATA / PRODUCT · MSU ’27
+            </p>
+            <p class="resume-meta">
+                East Lansing, MI ·
+                <a href="mailto:vashisth@msu.edu">vashisth@msu.edu</a> ·
+                <a href="https://www.linkedin.com/in/tishikavashisth" target="_blank">
+                    linkedin.com/in/tishikavashisth
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="grid-2 resume-grid">
+        <!-- LEFT COLUMN: EXPERIENCE -->
+        <section class="card resume-card">
+            <h2 class="section-title">Experience</h2>
+
+            <!-- Daimler -->
+            <article class="resume-item">
+                <header class="resume-item-header">
+                    <div>
+                        <h3 class="item-title">Data Analytics Intern – R&amp;D Funding</h3>
+                        <p class="item-subtitle">
+                            Daimler Truck North America · Detroit, MI
+                        </p>
+                    </div>
+                    <span class="item-dates">May 2025 – Aug 2025</span>
+                </header>
+                <ul class="bullet-list tight">
+                    <li>Improved R&amp;D funding forecast accuracy by ~30% by building Python-based models and dashboards in Tableau and Power BI.</li>
+                    <li>Automated manual Excel / Alteryx workflows, reducing reporting time from hours to minutes for cross-functional engineering and finance teams.</li>
+                    <li>Created executive-ready visuals tracking project spend vs. budget and highlighting variance drivers across programs.</li>
+                </ul>
+            </article>
+
+            <!-- College of Nursing -->
+            <article class="resume-item">
+                <header class="resume-item-header">
+                    <div>
+                        <h3 class="item-title">Technology &amp; Digital Innovation Specialist</h3>
+                        <p class="item-subtitle">
+                            MSU College of Nursing – Simulation &amp; Innovation Lab · East Lansing, MI
+                        </p>
+                    </div>
+                    <span class="item-dates">Jan 2025 – Present</span>
+                </header>
+                <ul class="bullet-list tight">
+                    <li>Supported VR/AR, AI-enabled manikins, and remote-proctoring tools used across nursing courses and simulations.</li>
+                    <li>Documented playbooks and troubleshooting guides for faculty, cutting setup time and student downtime during simulations.</li>
+                    <li>Collaborated with staff to pilot new digital tools and gather structured feedback from students and instructors.</li>
+                </ul>
+            </article>
+
+            <!-- CS Projects -->
+            <article class="resume-item">
+                <header class="resume-item-header">
+                    <div>
+                        <h3 class="item-title">Undergraduate Student – CS Projects</h3>
+                        <p class="item-subtitle">
+                            Michigan State University · East Lansing, MI
+                        </p>
+                    </div>
+                    <span class="item-dates">Aug 2023 – Present</span>
+                </header>
+                <ul class="bullet-list tight">
+                    <li>Built full-stack web applications in CSE 477 using Flask, Docker, and MySQL, including this homework portfolio.</li>
+                    <li>Developed games and tools in C++, Python, and Unity (e.g., mobile puzzle game, 3D FPS prototype, solar system simulation).</li>
+                    <li>Applied data structures, algorithms, and systems concepts from CSE 331 and CSE 325 in course projects.</li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- RIGHT COLUMN: EDUCATION + SKILLS + LEADERSHIP -->
+        <section class="resume-side">
+
+            <!-- EDUCATION -->
+            <article class="card resume-card">
+                <h2 class="section-title">Education</h2>
+                <header class="resume-item-header">
+                    <div>
+                        <h3 class="item-title">Michigan State University</h3>
+                        <p class="item-subtitle">
+                            B.S. Computer Science · Minors in Business &amp; Data Science · AI Concentration · East Lansing, MI
+                        </p>
+                    </div>
+                    <span class="item-dates">Aug 2023 – May 2027</span>
+                </header>
+                <ul class="bullet-list tight">
+                    <li>International Tuition Grant Scholar (~$25K/yr); Dean’s List / Scholar Badges across multiple semesters.</li>
+                    <li>Relevant coursework: Web App Development (CSE 477), Data Structures &amp; Algorithms, Computer Organization, Supply Chain (SCM 304), Marketing (MKT 327).</li>
+                </ul>
+            </article>
+
+            <!-- SKILLS -->
+            <article class="card resume-card">
+                <h2 class="section-title">Skills</h2>
+                <div class="skills-grid">
+                    <div>
+                        <h3 class="skills-heading">Languages</h3>
+                        <p class="skills-text">Python, C/C++, SQL, JavaScript</p>
+
+                        <h3 class="skills-heading">Data &amp; Tools</h3>
+                        <p class="skills-text">
+                            Pandas, NumPy, Jupyter, Tableau, Power BI, Excel, Alteryx, Git
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="skills-heading">Web &amp; Backend</h3>
+                        <p class="skills-text">Flask, HTML/CSS/JS, REST APIs, MySQL, Docker</p>
+
+                        <h3 class="skills-heading">Product &amp; Soft Skills</h3>
+                        <p class="skills-text">
+                            Product thinking, stakeholder communication, experimentation,
+                            technical writing, mentorship, cross-functional collaboration.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- LEADERSHIP & CAMPUS INVOLVEMENT -->
+            <article class="card resume-card">
+                <h2 class="section-title">Leadership &amp; Campus Involvement</h2>
+                <ul class="bullet-list tight">
+                    <li><strong>SpartaHack</strong> – Marketing &amp; Outreach; design campaigns (11:11 theme, videos, posters) and manage communications for hundreds of hackathon participants.</li>
+                    <li><strong>Google Developer Student Clubs (GDSC)</strong> – Program Manager; coordinate events, workshops, and outreach to tech clubs across the U.S.</li>
+                    <li><strong>Women in Computing</strong> – Mentee and mentor supporting women and non-binary students in CS.</li>
+                    <li><strong>International Student Association</strong> – Ambassador helping new international students adjust to MSU.</li>
+                    <li>Other creative &amp; tech communities: paint club, sprint / project-based clubs, and campus events where I mix coding with design and storytelling.</li>
+                </ul>
+            </article>
+        </section>
+    </div>
+</section>
+{% endblock %}

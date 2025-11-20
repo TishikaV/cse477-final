@@ -1,3 +1,4 @@
+cat > flask_app/utils/database/database.py << 'EOF'
 import mysql.connector
 import glob
 import csv
@@ -5,22 +6,21 @@ import os
 
 
 class Database:
-    def __init__(self, purge=False):
-        # ✅ Updated MySQL connection info
-        self.database = "cse477_hw2"
+    def __init__(self, purge: bool = False):
+        # MySQL credentials that match Dockerfile/Dockerfile-dev
+        self.database = "db"
         self.host = "127.0.0.1"
-        self.user = "hw2user"
+        self.user = "master"
         self.port = 3306
-        self.password = "password123"
+        self.password = "master"
 
         if purge:
-            print("⚠️ Purging all tables before setup...")
             self.createTables(purge=True)
 
     # ---------------------------------------------------
     # Basic query executor
     # ---------------------------------------------------
-    def query(self, query="SELECT CURDATE()", parameters=None):
+    def query(self, query: str = "SELECT CURDATE()", parameters=None):
         cnx = mysql.connector.connect(
             host=self.host,
             user=self.user,
@@ -35,26 +35,25 @@ class Database:
                 cur.execute(query, parameters)
             else:
                 cur.execute(query)
-            if query.strip().upper().startswith("SELECT"):
+
+            upper = query.strip().upper()
+            if upper.startswith("SELECT"):
                 rows = cur.fetchall()
             else:
                 cnx.commit()
                 rows = []
-        except mysql.connector.Error as err:
-            print(f"❌ Database error: {err}")
-            rows = []
         finally:
             cur.close()
             cnx.close()
         return rows
 
     # ---------------------------------------------------
-    # Display database schema
+    # Display database schema (optional helper)
     # ---------------------------------------------------
-    def about(self, nested=False):
-        query = """
+    def about(self, nested: bool = False):
+        sql = """
             SELECT 
-                CONCAT(col.table_schema, '.', col.table_name) AS 'table',
+                CONCAT(col.table_schema, '.', col.table_name) AS table_name,
                 col.column_name AS column_name,
                 col.column_key AS is_key,
                 col.column_comment AS column_comment,
@@ -73,73 +72,96 @@ class Database:
               AND tab.table_type = 'BASE TABLE'
             ORDER BY col.table_name, col.ordinal_position;
         """
-        results = self.query(query, [self.database])
+        results = self.query(sql, [self.database])
+
         if not nested:
             return results
 
-        table_info = {}
+        tables = {}
         for row in results:
-            tname = row["table"]
+            tname = row["table_name"]
             cname = row["column_name"]
-            table_info.setdefault(tname, {})
-            table_info[tname][cname] = {
+            tables.setdefault(tname, {})
+            tables[tname][cname] = {
                 "column_comment": row["column_comment"],
                 "fk_column_name": row["fk_column_name"],
                 "fk_table_name": row["fk_table_name"],
                 "is_key": row["is_key"],
             }
-        return table_info
+        return tables
 
     # ---------------------------------------------------
     # Create and seed all tables
     # ---------------------------------------------------
-    def createTables(self, purge=False):
+    def createTables(self, purge: bool = False):
+        # Figure out paths like: flask_app/database/create_tables and initial_data
+        base_dir = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
+        # base_dir -> .../flask_app
+        create_dir = os.path.join(base_dir, "database", "create_tables")
+        seed_dir = os.path.join(base_dir, "database", "initial_data")
+
         if purge:
-            print("Purging existing tables...")
-            cnx = mysql.connector.connect(
-                host=self.host,
-                user=self.user,
-                password=self.password,
-                port=self.port,
-                database=self.database,
-            )
-            cur = cnx.cursor()
-            cur.execute("SET FOREIGN_KEY_CHECKS = 0;")
-            cur.execute("SHOW TABLES;")
-            tables = [t[0] for t in cur.fetchall()]
-            for t in tables:
-                print(f"Dropping table {t}")
-                cur.execute(f"DROP TABLE IF EXISTS {t};")
-            cur.execute("SET FOREIGN_KEY_CHECKS = 1;")
-            cnx.commit()
-            cur.close()
-            cnx.close()
+            self._purge_all_tables()
 
-        create_path = os.path.join(os.path.dirname(__file__), "../../database/create_tables")
-        data_path = os.path.join(os.path.dirname(__file__), "../../database/initial_data")
-
-        # Create tables from SQL files
-        sql_files = sorted(glob.glob(os.path.join(create_path, "*.sql")))
-        for file in sql_files:
-            with open(file, "r") as f:
-                sql = f.read()
-                print(f"🧱 Creating table from {os.path.basename(file)}")
+        # 1) Create every table defined in *.sql
+        sql_files = sorted(glob.glob(os.path.join(create_dir, "*.sql")))
+        for path in sql_files:
+            with open(path, "r") as f:
+                sql = f.read().strip()
+            if sql:
+                print(f"🧱 Creating table from {os.path.basename(path)}")
                 self.query(sql)
 
-        # Insert CSV data
-        order = ["institutions", "positions", "experiences", "skills", "feedback"]
-        for name in order:
-            file = os.path.join(data_path, f"{name}.csv")
-            if os.path.exists(file):
-                with open(file, newline="") as csvfile:
+        # 2) Seed any CSVs that exist (table name == file name without .csv)
+        if os.path.isdir(seed_dir):
+            load_order = ["institutions", "positions", "experiences", "skills", "feedback"]
+            for name in load_order:
+                csv_path = os.path.join(seed_dir, f"{name}.csv")
+                if not os.path.exists(csv_path):
+                    continue
+                with open(csv_path, newline="") as csvfile:
                     reader = csv.reader(csvfile)
-                    headers = next(reader)
-                    rows = [row for row in reader if row]
-                    if rows:
-                        print(f"📥 Inserting data into {name}")
-                        self.insertRows(name, headers, rows)
-                    else:
-                        print(f"⚠️ No rows found in {name}.csv — skipping.")
+                    rows = [r for r in reader if r]
+
+                if not rows:
+                    continue
+
+                headers = rows[0]
+                data_rows = rows[1:]
+                if not data_rows:
+                    continue
+
+                print(f"📥 Inserting data into {name}")
+                self.insertRows(name, headers, data_rows)
+
+    def _purge_all_tables(self):
+        """Drop all base tables in the current schema."""
+        cnx = mysql.connector.connect(
+            host=self.host,
+            user=self.user,
+            password=self.password,
+            port=self.port,
+            database=self.database,
+        )
+        cur = cnx.cursor()
+        try:
+            cur.execute("SET FOREIGN_KEY_CHECKS = 0;")
+            cur.execute(
+                """
+                SELECT table_name 
+                FROM information_schema.tables
+                WHERE table_schema=%s AND table_type='BASE TABLE';
+                """,
+                (self.database,),
+            )
+            for (tname,) in cur.fetchall():
+                print(f"Dropping table {tname}")
+                cur.execute(f"DROP TABLE IF EXISTS `{tname}`;")
+            cnx.commit()
+            cur.execute("SET FOREIGN_KEY_CHECKS = 1;")
+        finally:
+            cur.close()
+            cnx.close()
 
     # ---------------------------------------------------
     # Insert generic rows
@@ -147,12 +169,12 @@ class Database:
     def insertRows(self, table_name, columns, rows):
         cols = ", ".join(columns)
         placeholders = ", ".join(["%s"] * len(columns))
-        query = f"INSERT INTO {table_name} ({cols}) VALUES ({placeholders})"
+        sql = f"INSERT INTO {table_name} ({cols}) VALUES ({placeholders})"
         for row in rows:
-            self.query(query, row)
+            self.query(sql, row)
 
     # ---------------------------------------------------
-    # Retrieve resume data
+    # Retrieve resume data (for /resume page)
     # ---------------------------------------------------
     def getResumeData(self):
         data = {}
@@ -162,20 +184,27 @@ class Database:
             data[inst_id] = inst
             data[inst_id]["positions"] = {}
 
-            positions = self.query("SELECT * FROM positions WHERE inst_id=%s", [inst_id])
+            positions = self.query(
+                "SELECT * FROM positions WHERE inst_id=%s", [inst_id]
+            )
             for pos in positions:
                 pos_id = pos["position_id"]
                 data[inst_id]["positions"][pos_id] = pos
                 data[inst_id]["positions"][pos_id]["experiences"] = {}
 
-                experiences = self.query("SELECT * FROM experiences WHERE position_id=%s", [pos_id])
+                experiences = self.query(
+                    "SELECT * FROM experiences WHERE position_id=%s", [pos_id]
+                )
                 for exp in experiences:
                     exp_id = exp["experience_id"]
                     data[inst_id]["positions"][pos_id]["experiences"][exp_id] = exp
                     data[inst_id]["positions"][pos_id]["experiences"][exp_id]["skills"] = {}
 
-                    skills = self.query("SELECT * FROM skills WHERE experience_id=%s", [exp_id])
+                    skills = self.query(
+                        "SELECT * FROM skills WHERE experience_id=%s", [exp_id]
+                    )
                     for sk in skills:
                         sk_id = sk["skill_id"]
                         data[inst_id]["positions"][pos_id]["experiences"][exp_id]["skills"][sk_id] = sk
         return data
+EOF

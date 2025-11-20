@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block title %}Login · CSE 477 HW3{% endblock %}
+
+{% block content %}
+<section class="shell narrow">
+    <div class="section-header">
+        <h1 class="page-title">Log in</h1>
+        <p class="page-subtitle">
+            Use your HW3 test credentials to access the protected chat page.
+        </p>
+    </div>
+
+    <div class="card">
+        <form id="login-form" action="{{ url_for('login') }}" method="post">
+            <label class="field-label" for="email">Email</label>
+            <input
+                class="field-input"
+                type="email"
+                id="email"
+                name="email"
+                required
+                autocomplete="email"
+            >
+
+            <label class="field-label" for="password">Password</label>
+            <input
+                class="field-input"
+                type="password"
+                id="password"
+                name="password"
+                required
+                autocomplete="current-password"
+            >
+
+            <input
+                type="hidden"
+                name="next"
+                value="{{ request.args.get('next', '') }}"
+            >
+
+            <div class="form-footer">
+                <button class="btn btn-primary" type="submit">Login</button>
+                <div id="login-status" class="status-text"></div>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+{% endblock %}

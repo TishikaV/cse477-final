@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block title %}Feedback Submitted · CSE 477 HW3{% endblock %}
+
+{% block content %}
+<section class="shell narrow">
+    <div class="card">
+        <h1 class="page-title small">Thank you for your feedback! ✅</h1>
+        <p class="page-subtitle">
+            Your response has been recorded in the database.
+        </p>
+
+        {% if data %}
+            <h2 class="section-title">All Feedback Received</h2>
+            <table class="feedback-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Rating</th>
+                        <th>Comments</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data %}
+                        <tr>
+                            <td>{{ row.name }}</td>
+                            <td>{{ row.email }}</td>
+                            <td>{{ row.rating }}</td>
+                            <td>{{ row.comments }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No feedback yet.</p>
+        {% endif %}
+
+        <div class="form-footer">
+            <a href="{{ url_for('home') }}" class="btn btn-outline">Back to Home</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

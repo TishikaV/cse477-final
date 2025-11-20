@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block title %}Home – CSE 477 HW3{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="page-heading">Hi, I'm Tishika 👋</h1>
+
+    <p class="lead">
+        I'm a junior at Michigan State University studying Computer Science with minors in Business
+        and Data Science. I'm especially excited about careers in
+        <strong>technical program management</strong>, <strong>data analytics</strong>,
+        <strong>product management</strong>, or <strong>software engineering</strong>.
+    </p>
+
+    <p>
+        Outside of classes, I love playing <strong>soccer</strong>, I'm currently learning
+        <strong>Taekwondo</strong>, and I spend a lot of time dancing, vibing to music, and
+        <strong>coding</strong> on side projects and hackathons.
+    </p>
+
+    <p>
+        This site is the homework portfolio for CSE 477. From here you can:
+    </p>
+    <ul>
+        <li>View my dynamic résumé that is populated from our MySQL database.</li>
+        <li>Leave feedback using a form that stores and displays responses from the database.</li>
+        <li>Try out a simple real-time chat page once you're logged in.</li>
+    </ul>
+
+    <p>
+        <strong>Fun fact:</strong>
+        {% if fun_fact %}
+            {{ fun_fact }}
+        {% else %}
+            I can talk for hours about hackathons, side projects, and building dashboards from random data.
+        {% endif %}
+    </p>
+</div>
+{% endblock %}

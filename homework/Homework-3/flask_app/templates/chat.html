@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block title %}Chat · CSE 477 HW3{% endblock %}
+
+{% block content %}
+<section class="shell">
+    <div class="section-header">
+        <h1 class="page-title">Class Chat</h1>
+        <p class="page-subtitle">
+            A simple real-time chat built with Flask-SocketIO. Open this page in two windows
+            to see messages sync.
+        </p>
+    </div>
+
+    <div class="chat-layout">
+        <div class="card chat-card">
+            <div id="chat-messages" class="chat-messages"></div>
+
+            <form id="chat-form" class="chat-input-row" autocomplete="off">
+                <input
+                    id="chat-input"
+                    class="field-input"
+                    type="text"
+                    name="message"
+                    placeholder="Type a message…"
+                    required
+                >
+                <button id="send-button" class="btn btn-primary" type="submit">
+                    Send
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

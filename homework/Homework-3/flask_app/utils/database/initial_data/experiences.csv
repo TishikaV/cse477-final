@@ -1,0 +1,3 @@
+experience_id,position_id,name,description,hyperlink,start_date,end_date
+1,1,CSE 477 Web App,"Built a full-stack Flask web application with MySQL backend and Docker deployment.","https://example.com/cse477",2025-09-01,2025-12-15
+2,2,R&D Funding Dashboard,"Developed analytics dashboard for R&D funding decisions using Python and BI tools.","https://example.com/daimler",2025-06-01,2025-08-01

@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% block title %}Feedback · CSE 477 HW3{% endblock %}
+
+{% block content %}
+<section class="shell narrow">
+    <div class="section-header">
+        <h1 class="page-title">Course Feedback</h1>
+        <p class="page-subtitle">
+            This form demonstrates processing POST data and writing into the
+            <code>feedback</code> table in MySQL.
+        </p>
+    </div>
+
+    <div class="card">
+        <form action="{{ url_for('processfeedback') }}" method="post">
+            <label class="field-label" for="name">Name</label>
+            <input class="field-input" type="text" id="name" name="name" required>
+
+            <label class="field-label" for="email">Email</label>
+            <input class="field-input" type="email" id="email" name="email" required>
+
+            <label class="field-label" for="rating">Overall rating (1–5)</label>
+            <select class="field-input" id="rating" name="rating" required>
+                <option value="">Select…</option>
+                <option value="5">5 – Amazing</option>
+                <option value="4">4 – Good</option>
+                <option value="3">3 – Okay</option>
+                <option value="2">2 – Needs work</option>
+                <option value="1">1 – Rough</option>
+            </select>
+
+            <label class="field-label" for="comments">Comments</label>
+            <textarea
+                class="field-input"
+                id="comments"
+                name="comments"
+                rows="4"
+                placeholder="What worked? What could be improved?"
+            ></textarea>
+
+            <div class="form-footer">
+                <button class="btn btn-primary" type="submit">Submit Feedback</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
