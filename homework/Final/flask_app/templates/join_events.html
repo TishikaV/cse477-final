@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Join Events{% endblock %}
+
+{% block content %}
+<h2>Events You Are Invited To</h2>
+
+{% if events %}
+    <div class="event-list">
+    {% for e in events %}
+        <a href="{{ url_for('main.view_event', event_id=e.id) }}" class="event-card">
+            <h3>{{ e.name }}</h3>
+            <p>Created By: {{ e.creator_email }}</p>
+            <p>Date Range: {{ e.start_date }} → {{ e.end_date }}</p>
+        </a>
+    {% endfor %}
+    </div>
+{% else %}
+    <p>No events found.</p>
+{% endif %}
+
+{% endblock %}

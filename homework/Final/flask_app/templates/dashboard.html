@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1>Welcome!</h1>
+
+<div class="dashboard-options">
+    <a href="{{ url_for('main.new_event') }}" class="big-btn">Create a New Event</a>
+    <a href="{{ url_for('main.join_events') }}" class="big-btn">Join an Existing Event</a>
+</div>
+{% endblock %}

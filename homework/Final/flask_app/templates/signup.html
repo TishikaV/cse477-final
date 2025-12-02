@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <h2>Create Account</h2>
+
+    <form method="POST">
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <label>Confirm Password</label>
+        <input type="password" name="confirm_password" required>
+
+        <button type="submit" class="primary-btn">Sign Up</button>
+    </form>
+
+    <p>Already have an account?  
+       <a href="{{ url_for('main.login') }}">Log In</a>
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Event: {{ event.name }}{% endblock %}
+
+{% block content %}
+
+<h1>{{ event.name }}</h1>
+<h3>{{ event.start_date }} → {{ event.end_date }}</h3>
+
+<div class="mode-selector">
+    <label>Select Mode:</label>
+    <select id="mode-select">
+        <option value="available">Available</option>
+        <option value="maybe">Maybe</option>
+        <option value="unavailable">Unavailable</option>
+    </select>
+</div>
+
+<div id="best-time-box">
+    <h2>Best Time to Meet</h2>
+
+    {% if best_time.has_data %}
+        <p>Date: <strong>{{ best_time.date }}</strong></p>
+        <p>Time: <strong>{{ best_time.time_range }}</strong></p>
+        {% if best_time.message %}
+            <p>{{ best_time.message }}</p>
+        {% endif %}
+    {% else %}
+        {% if best_time.message %}
+            <p>{{ best_time.message }}</p>
+        {% else %}
+            <p>No availability submitted yet.</p>
+        {% endif %}
+    {% endif %}
+</div>
+
+<h2>Your Availability Grid</h2>
+
+<div class="grid-container">
+    <table id="availability-grid">
+        <thead>
+            <tr>
+                <th>Time</th>
+                {% for d in days %}
+                    <th>{{ d.label }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in slots %}
+            <tr>
+                <td class="time-label">{{ s.label }}</td>
+
+                {% for d in days %}
+                    {% set key = d.index ~ "-" ~ s.index %}
+                    {% set user_status = user_availability.get(key, "unavailable") %}
+                    {% set hm = heatmap.get(key, {"available":0, "maybe":0, "unavailable":0}) %}
+
+                    <td class="grid-cell"
+                        data-day="{{ d.index }}"
+                        data-slot="{{ s.index }}"
+                        data-user-status="{{ user_status }}"
+                        data-avail="{{ hm['available'] }}"
+                        data-maybe="{{ hm['maybe'] }}"
+                        data-unavail="{{ hm['unavailable'] }}">
+                    </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    const EVENT_ID = {{ event.id }};
+</script>
+
+{% endblock %}

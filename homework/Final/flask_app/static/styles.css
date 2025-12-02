@@ -1,0 +1,227 @@
+/* ---------- Global ---------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #f3f4f6;
+    color: #111827;
+}
+
+/* ---------- Top bar ---------- */
+
+.top-bar {
+    background-color: #111827;
+    color: #f9fafb;
+    padding: 0.75rem 1.75rem;
+}
+
+.top-bar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-email {
+    font-size: 0.875rem;
+    opacity: 0.9;
+}
+
+.top-bar-right form {
+    margin: 0;
+}
+
+.top-bar-right button {
+    border: none;
+    background-color: #ef4444;
+    color: #fff;
+    padding: 0.35rem 0.9rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+}
+
+/* ---------- Main layout ---------- */
+
+.main-content {
+    max-width: 1100px;
+    margin: 1.75rem auto;
+    padding: 0 1.5rem;
+}
+
+/* ---------- Cards / forms ---------- */
+
+.card,
+.form-card,
+.auth-card {
+    background-color: #ffffff;
+    padding: 1.5rem 1.75rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    margin-bottom: 1.75rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    border-radius: 0.375rem;
+    border: 1px solid #d1d5db;
+    font-size: 0.95rem;
+}
+
+.primary-btn {
+    border: none;
+    background-color: #2563eb;
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.primary-btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* Align new-event form nicely */
+.new-event-form {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ---------- Mode selector & Best time ---------- */
+
+.mode-selector {
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+#best-time-box {
+    background-color: #ffffff;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ---------- Grid container ---------- */
+
+.grid-container {
+    margin-top: 1rem;
+    background-color: #ffffff;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    overflow-x: auto;
+}
+
+/* ---------- Table / grid ---------- */
+
+#availability-grid {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 520px;
+    table-layout: fixed;
+    font-size: 0.85rem;
+}
+
+#availability-grid th,
+#availability-grid td {
+    border: 1px solid #e5e7eb;
+    text-align: center;
+    padding: 0.4rem 0.35rem;
+}
+
+#availability-grid th {
+    background-color: #f9fafb;
+    font-weight: 600;
+}
+
+.time-label {
+    background-color: #f9fafb;
+    font-weight: 500;
+    text-align: right;
+    padding-right: 0.75rem;
+}
+
+/* Each clickable cell */
+.grid-cell {
+    position: relative;
+    cursor: pointer;
+    background-color: #f9fafb;
+    transition: background-color 0.12s ease-out, box-shadow 0.12s ease-out;
+}
+
+/* ---------- Heatmap colors (group availability) ---------- */
+
+.heat-1 { /* 1 user available */
+    background-color: #bbf7d0;
+}
+
+.heat-2 { /* 2 users available */
+    background-color: #4ade80;
+}
+
+.heat-3 { /* 3+ users available */
+    background-color: #15803d;
+    color: #f9fafb;
+}
+
+.heat-maybe { /* some Maybe, no Available */
+    background-color: #fef9c3;
+}
+
+.heat-unavail { /* only Unavailable */
+    background-color: #e5e7eb;
+}
+
+/* ---------- Your own status (border only) ---------- */
+
+.user-available {
+    box-shadow: inset 0 0 0 2px #16a34a;
+}
+
+.user-maybe {
+    box-shadow: inset 0 0 0 2px #facc15;
+}
+
+/* Unavailable: no border, looks neutral */
+.user-unavailable {
+    box-shadow: none;
+}
+
+/* Slight hover feedback */
+.grid-cell:hover {
+    filter: brightness(0.97);
+}

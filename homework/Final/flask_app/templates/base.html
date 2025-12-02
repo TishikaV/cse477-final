@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}When2Meet+{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<header class="top-bar">
+    <div class="top-bar-inner">
+        <div class="logo">When2Meet+ Final</div>
+
+        <div class="top-bar-right">
+            {% if session.user_email %}
+                <span class="user-email">Logged in as: {{ session.user_email }}</span>
+                <form action="{{ url_for('main.logout') }}" method="POST" style="display:inline-block;">
+                    <button class="logout-btn" type="submit">Logout</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<main class="main-container">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- Socket.IO client (for real-time sync) -->
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js" crossorigin="anonymous"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

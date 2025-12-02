@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <h2>Welcome to When2Meet+</h2>
+    <p>This app helps groups find the best time to meet using shared availability and a heatmap view.</p>
+
+    <div style="margin-top:16px; display:flex; flex-direction:column; gap:8px;">
+        <a href="{{ url_for('main.login') }}" class="primary-btn" style="text-align:center;">
+            Log In
+        </a>
+        <a href="{{ url_for('main.signup') }}" class="primary-btn" style="text-align:center; background:#6b7280;">
+            Create an Account
+        </a>
+    </div>
+</div>
+{% endblock %}
